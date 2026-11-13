@@ -116,4 +116,26 @@ The evidence supports investigating individual app links as a separate question 
 obtaining a household's profile-specific continue-watching list. A read-only probe
 running with an ordinary app UID would be needed to test the latter route, and a real
 user-authorized title link would be needed to test actual playback/resume behavior.
-No such probe or streaming feature was installed or implemented during this research.
+At that point no such probe or streaming feature had been installed or implemented;
+the subsequent launcher-identity test is recorded below.
+
+## Launcher-identity test
+
+A temporary, locally built and signed debuggable version of the personal launcher added
+a read-only receiver that queried only the Watch Next source-package column. It ran
+under `com.gathin.tvhome`'s own app UID and held the same permissions as the release
+launcher. The query returned zero visible rows, including zero from each streaming app.
+Android reported that the launcher had neither `ACCESS_ALL_EPG_DATA` nor
+`READ_TV_LISTINGS`. The result contained counts and permission booleans only; the probe
+never requested titles, artwork, viewing positions or profile details.
+
+This establishes what the launcher could see at test time, not whether Netflix or
+Disney+ publish entries that Android filters out, whether Google TV stores them
+elsewhere, or whether a documented service-specific integration exists. It does not
+establish that an individual title link will resume playback.
+
+The exact previous release APK was reinstalled immediately after the query, and its
+checksum was confirmed against the saved copy. `run-as` again reported that the
+launcher was not debuggable; the original Home helper and screensaver selection remained
+enabled. The user confirmed that the physical Home button worked. The temporary probe
+was built outside the personal source repository and is not part of the installed app.
