@@ -1,8 +1,9 @@
 # Disney+ and Netflix: continue-watching research
 
-Status: public-source research and read-only package/TV Provider inspection. No app was
-opened by the investigation, account accessed, TV setting changed, or streaming
-integration implemented. Actual app participation and launcher access remain unverified.
+Status: public-source research, package/TV Provider inspection, a temporary read-only
+launcher-identity probe, and user-observed title-link tests. The tests used the user's
+existing app sessions; no credentials were collected and no streaming integration was
+implemented. Actual access to other apps' viewing histories remains unverified.
 
 ## What the services establish
 
@@ -139,3 +140,25 @@ checksum was confirmed against the saved copy. `run-as` again reported that the
 launcher was not debuggable; the original Home helper and screensaver selection remained
 enabled. The user confirmed that the physical Home button worked. The temporary probe
 was built outside the personal source repository and is not part of the installed app.
+
+## User-observed title-link tests
+
+The user selected one series already in Continue Watching in each app. Public service
+URLs were used; no account data or viewing positions were queried or recorded.
+
+- **Disney+:** The selected public series link opened that series' details page, not
+  playback. Because the app had previously been on that same series, a second public
+  link for a different series was delivered while Disney+ was in the foreground. The
+  user confirmed that it switched to the second series' details page. This demonstrates
+  title-page navigation for those links in this app state, not automatic discovery,
+  profile selection, direct playback, or resume.
+- **Netflix:** A public title link corresponding to the selected series was attempted
+  twice from Home and once with Netflix already in front. Android reported that the
+  final intent was delivered to the current topmost activity, but the user observed
+  the existing, unrelated title page each time. This link did not reliably reach the
+  intended title in this test; it does not rule out other supported link forms, a
+  catalog/region difference, or different app states.
+
+The diagnostic build was removed by restoring the exact prior release APK before these
+tests. The user confirmed the physical Home button worked. The TV was returned to
+Home after testing. Screenshots and viewing history were not collected.
