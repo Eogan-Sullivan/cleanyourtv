@@ -10,7 +10,7 @@
         android:id="@+id/personalBackdrop"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/personal_coast"
+        android:src="@drawable/coast_generated"
         android:scaleType="centerCrop"
         android:importantForAccessibility="no" />
 
@@ -318,21 +318,30 @@
                 </LinearLayout>
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:orientation="horizontal">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="Ireland  " android:textColor="#E6FFFFFF" android:textSize="15sp" />
-                    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:timeZone="Europe/Dublin" android:format12Hour="h:mm a" android:format24Hour="HH:mm"
-                        android:textColor="#FFFFFFFF" android:textSize="15sp" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:layout_marginStart="18dp" android:text="Chicago  "
-                        android:textColor="#E6FFFFFF" android:textSize="15sp" />
-                    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:timeZone="America/Chicago" android:format12Hour="h:mm a" android:format24Hour="HH:mm"
-                        android:textColor="#FFFFFFFF" android:textSize="15sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+                            <TextView android:id="@+id/weatherIconIreland" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="16sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Whitechurch  " android:textColor="#E6FFFFFF" android:textSize="15sp" />
+                            <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:timeZone="Europe/Dublin"
+                                android:format12Hour="h:mm a" android:format24Hour="HH:mm" android:textColor="#FFFFFFFF" android:textSize="15sp" />
+                        </LinearLayout>
+                        <TextView android:id="@+id/weatherIreland" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="Weather unavailable" android:textColor="#CCFFFFFF" android:textSize="12sp" android:maxLines="2" android:ellipsize="end" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:orientation="vertical">
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+                            <TextView android:id="@+id/weatherIconChicago" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="16sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chicago  " android:textColor="#E6FFFFFF" android:textSize="15sp" />
+                            <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:timeZone="America/Chicago"
+                                android:format12Hour="h:mm a" android:format24Hour="HH:mm" android:textColor="#FFFFFFFF" android:textSize="15sp" />
+                        </LinearLayout>
+                        <TextView android:id="@+id/weatherChicago" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="Weather unavailable" android:textColor="#CCFFFFFF" android:textSize="12sp" android:maxLines="2" android:ellipsize="end" />
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
 
@@ -371,6 +380,18 @@
                     style="@style/TopButton"
                     android:text="@string/inputs"
                     android:drawableStart="@drawable/ic_input"
+                    android:nextFocusDown="@+id/grid" />
+
+                <TextView
+                    android:id="@+id/btnSmartHome"
+                    style="@style/TopButton"
+                    android:text="Home"
+                    android:nextFocusDown="@+id/grid" />
+
+                <TextView
+                    android:id="@+id/btnGuestWifi"
+                    style="@style/TopButton"
+                    android:text="Wi-Fi QR"
                     android:nextFocusDown="@+id/grid" />
 
                 <TextView
@@ -436,6 +457,37 @@
                 android:scrollbars="none"
                 android:descendantFocusability="afterDescendants" />
         </FrameLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/spotifyOverlay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="60dp"
+        android:padding="10dp"
+        android:orientation="vertical"
+        android:background="@drawable/spotify_panel"
+        android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageView android:id="@+id/spotifyArtwork" android:layout_width="48dp" android:layout_height="48dp"
+                android:scaleType="centerCrop" android:contentDescription="Album artwork" />
+            <LinearLayout android:layout_width="155dp" android:layout_height="wrap_content"
+                android:layout_marginStart="10dp" android:orientation="vertical">
+                <TextView android:id="@+id/spotifyTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="#FFFFFFFF" android:textSize="16sp" android:singleLine="true" android:ellipsize="end" />
+                <TextView android:id="@+id/spotifyArtist" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="#CCFFFFFF" android:textSize="13sp" android:singleLine="true" android:ellipsize="end" />
+            </LinearLayout>
+            <TextView android:id="@+id/spotifyPrevious" style="@style/TopButtonIcon" android:text="⏮" android:contentDescription="Previous track" />
+            <TextView android:id="@+id/spotifyPause" style="@style/TopButtonIcon" android:text="Ⅱ" android:contentDescription="Pause Spotify" />
+            <TextView android:id="@+id/spotifyNext" style="@style/TopButtonIcon" android:text="⏭" android:contentDescription="Next track" />
+        </LinearLayout>
+        <ProgressBar android:id="@+id/spotifyProgress" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="8dp"
+            android:max="1000" android:progressTint="#FF81D4FF" android:progressBackgroundTint="#667F9AB0"
+            android:importantForAccessibility="no" />
     </LinearLayout>
 
     <!-- The single floating glass highlight that springs between tiles. -->
