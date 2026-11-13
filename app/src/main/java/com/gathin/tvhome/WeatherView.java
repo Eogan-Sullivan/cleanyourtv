@@ -1,6 +1,8 @@
 package com.gathin.tvhome;
 
 import android.app.Activity;
+import android.content.Context;
+import android.view.View;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Handler;
@@ -12,7 +14,8 @@ import java.util.concurrent.Executors;
 
 /** Displays weather provided by the separately installed, network-scoped component. */
 final class WeatherView {
-    private final Activity activity;
+    private final Context context;
+    private final View root;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private boolean active;
@@ -32,18 +35,19 @@ final class WeatherView {
             handler.postDelayed(this, 30 * 60_000L);
         }
     };
-    WeatherView(Activity activity) { this.activity = activity; }
+    WeatherView(Activity activity) { this(activity, activity.getWindow().getDecorView()); }
+    WeatherView(Context context, View root) { this.context = context; this.root = root; }
     void start() { active = true; generation++; refresh.run(); }
     void stop() { active = false; generation++; handler.removeCallbacks(refresh); }
     void close() { stop(); executor.shutdownNow(); }
     private Result load(String location) {
-        try (Cursor c = activity.getContentResolver().query(Uri.parse("content://tv.cleanyour.weather/" + location), null, null, null, null)) {
+        try (Cursor c = context.getContentResolver().query(Uri.parse("content://tv.cleanyour.weather/" + location), null, null, null, null)) {
             if (c == null || !c.moveToFirst()) return null;
             return new Result(c.getDouble(0), c.getDouble(1), c.getDouble(2), c.getInt(3), c.getInt(4) == 1, c.getInt(5) == 1);
         } catch (Exception ignored) { return null; }
     }
     private void show(int textId, int iconId, Result r) {
-        TextView text = activity.findViewById(textId), icon = activity.findViewById(iconId);
+        TextView text = root.findViewById(textId), icon = root.findViewById(iconId);
         if (r == null) { text.setText("Weather unavailable"); icon.setText(""); return; }
         String description; String symbol;
         if (r.code <= 1) { description = "Clear"; symbol = r.day ? "☀️ " : "🌙 "; }

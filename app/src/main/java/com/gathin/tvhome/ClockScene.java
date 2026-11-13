@@ -50,6 +50,7 @@ final class ClockScene {
     private int glowColor;
     /** clock_wallpaper or clock_glow false: something else (a picture, or plain black) replaced the coloured glow. */
     private boolean wallpaperShown;
+    private boolean preferLeft;
     /** clock_wallpaper: the picture start() decodes, its darkening, and the resources to draw it with. */
     private File wallpaperFile;
     private int wallpaperShade;
@@ -86,6 +87,13 @@ final class ClockScene {
                 glow.setGradientRadius((r - l) * 0.55f));
         colorIndex = random.nextInt(PALETTE.length);
         setGlow(PALETTE[colorIndex]);
+    }
+
+    /** Use an image already set in the layout and stop the unrelated colour-glow animation. */
+    void useStaticBackdrop() {
+        wallpaperShown = true;
+        preferLeft = true;
+        ambient.setBackground(null);
     }
 
     void start() {
@@ -239,7 +247,9 @@ final class ClockScene {
         View parent = (View) content.getParent();
         int maxX = Math.max(0, parent.getWidth() - content.getWidth());
         int maxY = Math.max(0, parent.getHeight() - content.getHeight());
-        float x = maxX * (0.1f + 0.8f * random.nextFloat());
+        // Personal screensaver stays near the left, while still shifting to limit burn-in.
+        float x = maxX * (preferLeft ? 0.05f + 0.12f * random.nextFloat()
+                : 0.1f + 0.8f * random.nextFloat());
         float y = maxY * (0.1f + 0.8f * random.nextFloat());
         content.setX(x);
         content.setY(y);

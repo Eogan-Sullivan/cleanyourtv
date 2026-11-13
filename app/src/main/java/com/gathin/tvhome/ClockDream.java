@@ -1,47 +1,44 @@
 package com.gathin.tvhome;
 
 import android.service.dreams.DreamService;
+import android.view.View;
 
-/**
- * Screensaver: the launcher's thin clock and date on black, over a slow ambient glow (ClockScene).
- * No network, no images: cheap enough for a 1 GB TV.
- */
+/** Personal screensaver; key presses wake the TV without triggering controls. */
 public class ClockDream extends DreamService {
-
     private ClockScene scene;
+    private WeatherView weather;
+    private DreamSpotify spotify;
 
-    @Override
-    protected void attachBaseContext(android.content.Context base) {
-        super.attachBaseContext(LauncherLocale.wrap(base));   // the theme's locale, as ClockActivity
+    @Override protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(LauncherLocale.wrap(base));
     }
-
-    @Override
-    public void onAttachedToWindow() {
+    @Override public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        setInteractive(false);   // any key wakes the TV back to where it was
+        setInteractive(false);
         setFullscreen(true);
         setScreenBright(false);
-        setContentView(R.layout.dream_clock);
-        ClockFormat.apply(getWindow().getDecorView(), Config.load(this).clockFormat);
-        scene = new ClockScene(getWindow().getDecorView());
-        scene.useHomeWallpaper(this);
+        setContentView(R.layout.personal_dream);
+        View root = getWindow().getDecorView();
+        ClockFormat.apply(root, Config.load(this).clockFormat);
+        scene = new ClockScene(root);
+        scene.useStaticBackdrop();
+        weather = new WeatherView(this, root);
+        spotify = new DreamSpotify(this, root);
     }
-
-    @Override
-    public void onDreamingStarted() {
+    @Override public void onDreamingStarted() {
         super.onDreamingStarted();
-        scene.start();
+        scene.start(); weather.start(); spotify.start();
     }
-
-    @Override
-    public void onDreamingStopped() {
-        scene.stop();
+    @Override public void onDreamingStopped() {
+        if (scene != null) scene.stop();
+        if (weather != null) weather.stop();
+        if (spotify != null) spotify.stop();
         super.onDreamingStopped();
     }
-
-    @Override
-    public void onDetachedFromWindow() {
+    @Override public void onDetachedFromWindow() {
         if (scene != null) scene.stop();
+        if (weather != null) weather.close();
+        if (spotify != null) spotify.stop();
         super.onDetachedFromWindow();
     }
 }

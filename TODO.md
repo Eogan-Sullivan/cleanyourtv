@@ -8,7 +8,5 @@
   or implementing anything.
 - Investigate the Sky app's supported entry points and whether Home can reopen recent
   viewing or launch directly into live TV, films or shows. Verify what the installed
-  version actually supports before implementing anything.
-- Replace the Sony timeout screensaver with a minimal launcher screensaver showing the
-  generated cliff image, time, weather and Spotify information without controls. Verify
-  timeout entry, wake behavior and recovery on the Sony before selecting it.
+  version actually supports before implementing anything. See `SKY-RESEARCH.md` for
+  the initial public-source findings and safe next steps.

@@ -70,3 +70,22 @@ remains offline. The component fetches on request, caches for 30 minutes, and ca
 a recent cached reading if offline. Home requests a refresh only while visible.
 
 Future location selection and streaming investigations are recorded in `TODO.md`.
+
+## Screensaver
+
+The selected personal screensaver shows the cliff image, clock, weather and active
+Spotify track with a playback progress bar. It has no controls; any remote key wakes
+the TV. Its information moves slightly on the left to reduce burn-in. The previous
+Sony screensaver setting was saved in the parent checkout at
+`work/launcher-recovery/screensaver-settings-before.txt`. To restore that component
+with ADB temporarily enabled, run from the parent checkout:
+
+```sh
+TV_HOST=<tv ip> tools/venv/bin/python tools/tv.py 'settings put secure screensaver_components com.sony.dtv.livingfit/com.sony.dtv.livingfit.MainDreamService'
+```
+
+`work/launcher-recovery/personal-before-dream.apk` is the personal launcher APK saved
+before this screensaver change. Keep it and its signing key private. Spotify details
+require the previously granted notification access; weather uses the separate weather
+component. If either is unavailable, the screensaver leaves it out or reports that
+weather is unavailable.
