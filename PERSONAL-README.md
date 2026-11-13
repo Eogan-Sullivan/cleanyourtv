@@ -50,10 +50,13 @@ run from the parent checkout (substitute the TV's address locally):
 ```sh
 TV_HOST=<tv ip> tools/venv/bin/python tools/b64push.py work/launcher-recovery/installed-original.apk /data/local/tmp/original-launcher.apk
 TV_HOST=<tv ip> tools/venv/bin/python tools/tv.py 'pm install -r /data/local/tmp/original-launcher.apk'
-TV_HOST=<tv ip> tools/venv/bin/python tools/tv.py --screenshot shots/restore-check.png HOME
+TV_HOST=<tv ip> tools/venv/bin/python tools/tv.py 'am start -n com.gathin.tvhome/.MainActivity'
+TV_HOST=<tv ip> tools/venv/bin/python tools/tv.py --screenshot shots/restore-check.png
 ```
 
-Confirm the previous launcher appears and physically test its remote buttons. Do not
+Confirm the previous launcher appears and physically test its remote buttons. During the
+rollback test Google TV appeared first, so the direct start above was needed. After any
+reinstall, check that `HomeKeyService` remains enabled and bound; Android may clear it. Do not
 force-stop the launcher to check remote helpers: that disables those helpers. Follow the
 parent `PROMPT.md` to close Wireless debugging, Network/ADB debugging and USB debugging,
 revoke authorizations, and verify closed ports after the session. The original signing
