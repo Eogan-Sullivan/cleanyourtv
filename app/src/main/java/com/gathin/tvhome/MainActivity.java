@@ -513,6 +513,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         // the theme's background, so launch looks the same.
         getWindow().setBackgroundDrawable(null);
         wallpaperPlayer = new WallpaperPlayer(this, root, cfg);
+        if (cfg.wallpaperEnabled && !cfg.wallpapers.isEmpty()) {
+            findViewById(R.id.personalBackdrop).setVisibility(View.GONE);
+            findViewById(R.id.personalScrim).setVisibility(View.GONE);
+        }
         sky = findViewById(R.id.sky);
         sky.setIntensity(cfg.skyIntensity);
         glass = findViewById(R.id.glass);

@@ -5,6 +5,22 @@
     android:layout_height="match_parent"
     android:background="#FF000000">
 
+    <!-- User-supplied, bounded artwork with a static contrast scrim. -->
+    <ImageView
+        android:id="@+id/personalBackdrop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/personal_coast"
+        android:scaleType="centerCrop"
+        android:importantForAccessibility="no" />
+
+    <View
+        android:id="@+id/personalScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66051020"
+        android:importantForAccessibility="no" />
+
     <!-- Time-of-day backdrop, drawn once a minute (config.xml sky_intensity; 0 keeps it hidden). -->
     <com.gathin.tvhome.SkyView
         android:id="@+id/sky"
@@ -301,6 +317,23 @@
                     </LinearLayout>
                 </LinearLayout>
 
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Ireland  " android:textColor="#E6FFFFFF" android:textSize="15sp" />
+                    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:timeZone="Europe/Dublin" android:format12Hour="h:mm a" android:format24Hour="HH:mm"
+                        android:textColor="#FFFFFFFF" android:textSize="15sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="18dp" android:text="Chicago  "
+                        android:textColor="#E6FFFFFF" android:textSize="15sp" />
+                    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:timeZone="America/Chicago" android:format12Hour="h:mm a" android:format24Hour="HH:mm"
+                        android:textColor="#FFFFFFFF" android:textSize="15sp" />
+                </LinearLayout>
             </LinearLayout>
 
             <!-- Shown only when show_stats is on. Outside leftBlock, so the top buttons stay level with the clock
