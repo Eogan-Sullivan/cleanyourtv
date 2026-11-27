@@ -158,4 +158,24 @@
     <string name="clock_format_system">System</string>
     <string name="clock_format_12">12-hour</string>
     <string name="clock_format_24">24-hour</string>
+    <string name="continue_watching">Continue Watching</string>
+    <string name="continue_shared_notice">Titles can come from anyone who watches on this TV. Anyone using this launcher can see the list while it is enabled.</string>
+    <string name="continue_enable">Enable shared list</string>
+    <string name="continue_disable">Turn off shared list</string>
+    <string name="continue_disable_message">This hides Continue Watching for everyone on this TV. You can turn it back on from this panel.</string>
+    <string name="continue_turn_off">Turn off</string>
+    <string name="continue_retry">Retry</string>
+    <string name="continue_artwork_loading">Loading artwork…</string>
+    <string name="continue_artwork_unavailable">Artwork unavailable</string>
+    <string name="continue_permission_denied">TV Listings access is off. Allow it in Android app permissions to use this panel.</string>
+    <string name="continue_loading">Loading titles…</string>
+    <string name="continue_service_empty">No titles available from this service.</string>
+    <string name="continue_empty">No Netflix or Disney+ titles are available right now.</string>
+    <string name="continue_unavailable">Couldn’t load your Continue Watching list.</string>
+    <string name="continue_open_failed">Couldn’t open this title. Try opening the streaming app directly.</string>
+    <string name="continue_close">Close</string>
+    <string name="continue_netflix">Netflix</string>
+    <string name="continue_disney">Disney+</string>
+    <string name="launcher_credits">Credits</string>
+    <string name="continue_poster_credits">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
 </resources>

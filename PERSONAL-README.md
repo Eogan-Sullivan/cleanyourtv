@@ -21,9 +21,43 @@ network name cannot be detected automatically. Sharing this code gives access to
 same network as the TV. The one-time setup obtained the network details from the user's
 computer, without placing them in this repository. Never share screenshots of the QR.
 
-The Home control reports that Google Home is not connected. Device discovery, OAuth
-consent on this Sony, and available devices/scenes have not been verified; the launcher
-does not command any smart-home device.
+The Smart home tile opens Google TV's built-in Home panel on the Sony. It uses
+the household already connected to the TV through Google Home. Use the remote's
+Settings button and its Home panel tile if the direct shortcut is unavailable.
+
+The direct Google Home Android SDK experiment stopped before OAuth consent on the
+BRAVIA VH22. Play services 26.44.32 reported `Home.Permissions.API` as
+`API_UNAVAILABLE` even though the signed APK matched the Android OAuth registration.
+The exact launcher APK from before the experiment is saved at
+`work/launcher-recovery/personal-before-google-home.apk` in the parent checkout.
+
+## Continue Watching
+
+From Home, select the **Continue Watching** play icon, choose **Enable shared list**,
+and allow Android's TV Listings permission. Netflix and Disney+ each have their own
+title list populated by Android Watch Next. Press Left from a title to reach its service
+icon. The panel remembers your place for each service until you close it. Move up or down
+to preview artwork and press OK to open the selected title in its streaming app. The list is shared
+across the TV, so anyone using the launcher can see it while it is enabled. Select
+the gear in the panel and confirm **Turn off** to stop reading the list.
+
+TMDB poster matching is configured by the TV administrator. Save the API Read
+Access Token in the ignored `tmdb-read-token.local` file and stream it into the
+launcher’s private credential file over authorized ADB. The credential is kept
+out of the APK. This sends Disney+ movie and series names to TMDB while the panel
+is open. The launcher uses Disney+ artwork when a TMDB poster is unavailable.
+
+```sh
+adb shell -T 'content write --uri content://com.gathin.tvhome.tmdb/token' < tmdb-read-token.local
+adb shell 'content query --uri content://com.gathin.tvhome.tmdb/status'
+```
+
+Write an empty stream to the same URI to clear the TV's credential.
+
+Hold OK on the launcher’s Settings button and select **Credits** for TMDB attribution.
+The TMDB logo is by Travis Bell. It is included as a PNG rendering of the
+[TMDB logo on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tmdb.new.logo.svg)
+under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Build
 
@@ -65,8 +99,7 @@ key copy is `work/launcher-recovery/debug.keystore`, readable only by the local 
 ## Weather
 
 Weather for Whitechurch, County Cork, and Chicago comes from Open-Meteo. A separate
-TV package (`tv.cleanyour.weather`) holds the network permission; the launcher itself
-remains offline. The component fetches on request, caches for 30 minutes, and can show
+TV package (`tv.cleanyour.weather`) handles the weather requests. The component fetches on request, caches for 30 minutes, and can show
 a recent cached reading if offline. Home requests a refresh only while visible.
 
 Future location selection and streaming investigations are recorded in `TODO.md`.

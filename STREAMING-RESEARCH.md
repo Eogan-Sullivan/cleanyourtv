@@ -1,9 +1,9 @@
 # Disney+ and Netflix: continue-watching research
 
-Status: public-source research, package/TV Provider inspection, a temporary read-only
-launcher-identity probe, and user-observed title-link tests. The tests used the user's
-existing app sessions; no credentials were collected and no streaming integration was
-implemented. Actual access to other apps' viewing histories remains unverified.
+Status: Watch Next entries from both services were readable on this Sony with
+Android's TV Listings permission. The launcher implements an opt-in, shared Continue
+Watching panel. The earlier ungranted probes and manually selected title-link tests
+are retained below for context.
 
 ## What the services establish
 
@@ -162,3 +162,36 @@ URLs were used; no account data or viewing positions were queried or recorded.
 The diagnostic build was removed by restoring the exact prior release APK before these
 tests. The user confirmed the physical Home button worked. The TV was returned to
 Home after testing. Screenshots and viewing history were not collected.
+
+
+## Sony results with TV Listings permission
+
+A temporary app queried only the source package on the Sony BRAVIA VH22. Without
+permissions it saw zero entries. With the user-grantable `android.permission.READ_TV_LISTINGS`
+permission it saw 26 entries in total, including four Netflix and thirteen Disney+
+entries. The app was removed after the test. The installed stock Google TV launcher
+holds the broader signature/privileged `ACCESS_ALL_EPG_DATA` permission.
+[AOSP's TV Provider query code](https://android.googlesource.com/platform/packages/providers/TvProvider/+/master/src/com/android/providers/tv/TvProvider.java#2029)
+explains the distinction. TV Listings permission includes searchable entries from
+other publishers.
+
+A second probe checked only the link shapes. All 17 Netflix and Disney+ rows supplied
+HTTPS VIEW links to their respective domains. The rows represented in-progress movies
+and episodes, plus next episodes from Disney+. The probe logged package and link
+categories with counts and did not record titles, URLs or account identifiers.
+
+Watch Next's public fields identify the publisher and program. They do not expose the
+active Netflix or Disney+ profile. The user opted into a shared list for the TV.
+The launcher asks before querying, queries on each visit, displays only eligible
+Netflix and Disney+ entries and opens each publisher link in its own app. It keeps
+the opt-in preference locally and keeps titles in memory only while the panel is
+open. Turning the list off stops the reads.
+
+## Release test on the Sony
+
+The signed launcher was updated over the existing install. The owner opened the
+panel, enabled the shared list and granted TV Listings access through Android.
+The owner then selected entries from both services and confirmed each opened the
+intended title and resumed playback at the previous position. The Home button
+helper rebound after the update. The exact previous launcher is saved at
+`work/launcher-recovery/personal-before-continue-watching.apk` in the parent checkout.

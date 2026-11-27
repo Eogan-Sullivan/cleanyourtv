@@ -830,10 +830,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         btnInputs.setOnClickListener(v -> showInputs());
         btnWifi.setOnClickListener(v -> openNetworkPill());
         View btnSmartHome = findViewById(R.id.btnSmartHome);
-        btnSmartHome.setOnClickListener(v -> new android.app.AlertDialog.Builder(this)
-                .setTitle("Home")
-                .setMessage("Google Home is not connected. Developer access, authorization, and TV compatibility have not yet been verified.")
-                .setPositiveButton("Close", (dialog, which) -> btnSmartHome.requestFocus()).show());
+        btnSmartHome.setOnClickListener(v -> SmartHomePanel.show(this));
+        View btnContinueWatching = findViewById(R.id.btnContinueWatching);
+        btnContinueWatching.setOnClickListener(v ->
+                startActivity(new Intent(this, ContinueWatchingActivity.class)));
         View btnGuestWifi = findViewById(R.id.btnGuestWifi);
         btnGuestWifi.setOnClickListener(v -> GuestWifi.show(this, btnGuestWifi));
         btnVpn.setOnClickListener(v -> openVpnPill());
@@ -912,32 +912,38 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
 
         // Keep focus on the top bar at its ends and at the top: Android's focus finder would otherwise
         // jump to a tile far below when there is nothing in that direction.
-        boolean rtlMenuBar = getResources().getBoolean(R.bool.rtl_menu_bar);
         View.OnKeyListener pillKeys = (v, keyCode, event) -> {
             if (event.getAction() != KeyEvent.ACTION_DOWN) return false;
-            if (keyCode == KeyEvent.KEYCODE_DPAD_UP) return true;
-            if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
-                // Back to the dock tile Up came from, not wherever the focus finder lands.
+            if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT) {
                 focusTile(singleRow ? lastFocused : lastFocused % COLUMNS);
                 return true;
             }
-            int firstButton = btnInputs.getVisibility() == View.VISIBLE ? R.id.btnInputs : firstTopButton().getId();
-            int leftButton = rtlMenuBar ? R.id.btnSettings : firstButton;
-            int rightButton = rtlMenuBar ? firstButton : R.id.btnSettings;
-            if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT) return v.getId() == leftButton;
-            return keyCode == KeyEvent.KEYCODE_DPAD_RIGHT && v.getId() == rightButton;
+            if (keyCode == KeyEvent.KEYCODE_DPAD_RIGHT) return true;
+            if (keyCode != KeyEvent.KEYCODE_DPAD_UP && keyCode != KeyEvent.KEYCODE_DPAD_DOWN) return false;
+            ViewGroup rail = findViewById(R.id.topButtons);
+            int direction = keyCode == KeyEvent.KEYCODE_DPAD_UP ? -1 : 1;
+            for (int i = rail.indexOfChild(v) + direction; i >= 0 && i < rail.getChildCount(); i += direction) {
+                View candidate = rail.getChildAt(i);
+                if (candidate.getVisibility() == View.VISIBLE && candidate.isFocusable()) {
+                    candidate.requestFocus();
+                    return true;
+                }
+            }
+            if (direction > 0) focusTile(singleRow ? lastFocused : lastFocused % COLUMNS);
+            return true;
         };
         btnInputs.setOnKeyListener(pillKeys);
         btnWifi.setOnKeyListener(pillKeys);
         btnGuestWifi.setOnKeyListener(pillKeys);
         btnSmartHome.setOnKeyListener(pillKeys);
+        btnContinueWatching.setOnKeyListener(pillKeys);
         btnVpn.setOnKeyListener(pillKeys);
         btnSettings.setOnKeyListener(pillKeys);
         btnReorder.setOnKeyListener(pillKeys);
         btnLibraryTop.setOnKeyListener(pillKeys);
         for (View button : topAppButtons) button.setOnKeyListener(pillKeys);
         if (advancedEffects) {
-            List<View> pills = new ArrayList<>(Arrays.asList(btnInputs, btnSmartHome, btnGuestWifi, btnWifi, btnVpn, btnReorder, btnLibraryTop, btnSettings));
+            List<View> pills = new ArrayList<>(Arrays.asList(btnInputs, btnSmartHome, btnContinueWatching, btnGuestWifi, btnWifi, btnVpn, btnReorder, btnLibraryTop, btnSettings));
             pills.addAll(topAppButtons);
             for (View button : pills) {
                 button.setOnFocusChangeListener((view, focused) -> view.animate()
@@ -2487,7 +2493,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         }
         if (keyCode == KeyEvent.KEYCODE_DPAD_UP) {
             if (position < COLUMNS && spotifyOverlay != null && spotifyOverlay.focusControls()) return true;
-            if (position < COLUMNS) return false;          // dock row: let focus move to the top bar
+            if (position < COLUMNS) { btnInputs.requestFocus(); return true; }
             target = position - COLUMNS;
         } else {
             int lastRowStart = ((count - 1) / COLUMNS) * COLUMNS;
@@ -3629,8 +3635,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         panel.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
         popup.setWidth(Math.max(width, Math.min(panel.getMeasuredWidth(), (int) (360 * density))));
 
-        int alignment = getResources().getBoolean(R.bool.rtl_menu_bar) != underGear ? Gravity.END : Gravity.START;
-        dropIn(popup, panel, anchor, alignment);
+        dropIn(popup, panel, anchor, Gravity.END);
         for (int i = 0; i < rows.getChildCount(); i++) {
             View child = rows.getChildAt(i);
             if (child.getVisibility() == View.VISIBLE && child.isFocusable()) { child.requestFocus(); break; }
@@ -3751,6 +3756,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             });
         }
         if (moduleCards) addSettingsMenuRow(rows, popup, R.string.module_cards, this::showModuleCards);
+        addSettingsMenuRow(rows, popup, R.string.launcher_credits, this::showLauncherCredits);
         if (dockRow) addSettingsMenuRow(rows, popup, R.string.dock_edit, this::startDockEdit);
         addSettingsMenuRow(rows, popup, R.string.reorder, this::toggleReorder);
         // A launcher may not restart the TV itself; the Home key helper can open the system power menu instead.
@@ -3761,6 +3767,15 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         dropIn(popup, panel, anchor, getResources().getBoolean(R.bool.rtl_menu_bar)
                 ? Gravity.START : Gravity.END);
         rows.getChildAt(0).requestFocus();
+    }
+
+    private void showLauncherCredits() {
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(R.string.launcher_credits)
+                .setIcon(R.drawable.tmdb_logo)
+                .setMessage(R.string.continue_poster_credits)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
     }
 
     /** A tile configured with launch_actions "input:<id>" (config.xml): switch to that TV input directly,
