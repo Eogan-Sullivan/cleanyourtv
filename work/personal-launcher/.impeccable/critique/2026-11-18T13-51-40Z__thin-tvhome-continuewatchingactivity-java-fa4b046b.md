@@ -2,7 +2,7 @@
 target: Continue Watching panel
 total_score: 26
 max_score: 40
-na_heuristics: 
+na_heuristics:
 p0_count: 0
 p1_count: 2
 target_identity: "file:/home/eogan-sullivan/Projects/cleanyourtv/work/personal-launcher/app/src/main/java/com/gathin/tvhome/ContinueWatchingActivity.java"
