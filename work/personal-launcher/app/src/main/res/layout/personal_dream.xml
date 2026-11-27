@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#FF000000">
+    <ImageView android:id="@+id/dreamAmbient" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/coast_generated" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+    <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="#88051020"
+        android:importantForAccessibility="no" />
+    <LinearLayout android:id="@+id/dreamContent" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="18dp">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="true">
+            <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="h:mm" android:format24Hour="HH:mm"
+                android:textColor="#FFFFFFFF" android:textSize="72sp" android:fontFamily="@string/font_extralight" android:includeFontPadding="false" />
+            <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"
+                android:format12Hour="a" android:format24Hour="" android:textColor="#CCFFFFFF" android:textSize="18sp" />
+        </LinearLayout>
+        <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="@string/date_format"
+            android:format24Hour="@string/date_format" android:textColor="#CCFFFFFF" android:textSize="16sp" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="horizontal">
+            <LinearLayout android:layout_width="205dp" android:layout_height="wrap_content" android:orientation="vertical">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:id="@+id/weatherIconIreland" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Whitechurch  " android:textColor="#FFFFFFFF" android:textSize="17sp" />
+                    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:timeZone="Europe/Dublin" android:format12Hour="h:mm a" android:format24Hour="HH:mm" android:textColor="#FFFFFFFF" android:textSize="17sp" />
+                </LinearLayout>
+                <TextView android:id="@+id/weatherIreland" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Weather unavailable" android:textColor="#CCFFFFFF" android:textSize="13sp" android:maxLines="2" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="190dp" android:layout_height="wrap_content" android:layout_marginStart="18dp" android:orientation="vertical">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:id="@+id/weatherIconChicago" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chicago  " android:textColor="#FFFFFFFF" android:textSize="17sp" />
+                    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:timeZone="America/Chicago" android:format12Hour="h:mm a" android:format24Hour="HH:mm" android:textColor="#FFFFFFFF" android:textSize="17sp" />
+                </LinearLayout>
+                <TextView android:id="@+id/weatherChicago" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Weather unavailable" android:textColor="#CCFFFFFF" android:textSize="13sp" android:maxLines="2" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/dreamSpotify" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="vertical" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <ImageView android:id="@+id/dreamArtwork" android:layout_width="48dp" android:layout_height="48dp" android:scaleType="centerCrop" android:contentDescription="Album artwork" />
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:orientation="vertical">
+                    <TextView android:id="@+id/dreamTrack" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFFFF" android:textSize="16sp" android:singleLine="true" android:ellipsize="end" />
+                    <TextView android:id="@+id/dreamArtist" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#CCFFFFFF" android:textSize="14sp" android:singleLine="true" android:ellipsize="end" />
+                </LinearLayout>
+            </LinearLayout>
+            <ProgressBar android:id="@+id/dreamProgress" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="10dp"
+                android:max="1000" android:progressTint="#FF81D4FF" android:progressBackgroundTint="#667F9AB0"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <permission android:name="tv.cleanyour.weather.READ" android:protectionLevel="signature" />
+    <application android:label="Personal TV weather" android:allowBackup="false" android:usesCleartextTraffic="false">
+        <provider android:name=".WeatherProvider" android:authorities="tv.cleanyour.weather"
+            android:exported="true" android:readPermission="tv.cleanyour.weather.READ" />
+    </application>
+</manifest>
